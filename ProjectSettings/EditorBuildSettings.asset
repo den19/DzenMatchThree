@@ -17,6 +17,18 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Level3.unity
     guid: 3384c5b7718ab5e49b159d943906d94b
+  - enabled: 1
+    path: Assets/UI/Menu/Scenes/SettingsMenu.unity
+    guid: ae8c2d1779cd3344a920c7703e2012e5
+  - enabled: 1
+    path: Assets/UI/Menu/Scenes/AboutMenu.unity
+    guid: 56ef499356c3df74ba4eae5f9088e2ff
+  - enabled: 1
+    path: Assets/UI/Menu/Scenes/AchievementsMenu.unity
+    guid: 85d73184a67467e4da4d8671e811bb57
+  - enabled: 1
+    path: Assets/UI/Menu/Scenes/StatisticsMenu.unity
+    guid: acaae3c9f7de58d4ca44728217f56b11
   m_configObjects:
     com.unity.adaptivePerformance.basic.provider_settings: {fileID: 11400000, guid: 6545d4853388ef847ac4b3ddb5422663, type: 2}
     com.unity.adaptiveperformance.loader_settings: {fileID: 11400000, guid: 2e9666c292842c349a8fd49160c2ec19, type: 2}
