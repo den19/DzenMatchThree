@@ -319,7 +319,8 @@ public class GameManager : MonoBehaviour
 
     private void TriggerVibration()
     {
-        if (!GameSettings.VibrationEnabled)
+        float duration = GameSettings.GetVibrationDurationSeconds();
+        if (duration <= 0f)
         {
             return;
         }
@@ -335,7 +336,7 @@ public class GameManager : MonoBehaviour
                     AndroidJavaObject vibrator = currentActivity.Call<AndroidJavaObject>("getSystemService", "vibrator");
                     if (vibrator != null)
                     {
-                        long durationMs = (long)(vibrationDuration * 1000f);
+                        long durationMs = (long)(duration * 1000f);
                         
                         // Получаем версию SDK Android
                         AndroidJavaClass buildVersion = new AndroidJavaClass("android.os.Build$VERSION");

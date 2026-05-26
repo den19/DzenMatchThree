@@ -11,10 +11,7 @@ public class MenuSettingsController : MonoBehaviour
     public GameObject soundOffLine;
 
     [Header("Vibration")]
-    public Button vibrationOnButton;
-    public Button vibrationOffButton;
-    public GameObject vibrationOnLine;
-    public GameObject vibrationOffLine;
+    public TMP_Dropdown vibrationDropdown;
 
     [Header("Difficulty")]
     public Button easyButton;
@@ -28,12 +25,40 @@ public class MenuSettingsController : MonoBehaviour
     {
         Bind(soundOnButton, () => SetSound(true));
         Bind(soundOffButton, () => SetSound(false));
-        Bind(vibrationOnButton, () => SetVibration(true));
-        Bind(vibrationOffButton, () => SetVibration(false));
         Bind(easyButton, () => SetDifficulty(GameSettings.DifficultyEasy));
         Bind(mediumButton, () => SetDifficulty(GameSettings.DifficultyMedium));
         Bind(hardButton, () => SetDifficulty(GameSettings.DifficultyHard));
+
+        if (vibrationDropdown != null)
+        {
+            vibrationDropdown.onValueChanged.AddListener(SetVibrationMode);
+            StyleVibrationDropdown();
+        }
+
         RefreshUi();
+    }
+
+    void StyleVibrationDropdown()
+    {
+        if (vibrationDropdown.captionText != null)
+        {
+            MenuUiFonts.ApplyToText(vibrationDropdown.captionText);
+            vibrationDropdown.captionText.color = new Color(0.08f, 0.1f, 0.16f, 1f);
+        }
+
+        if (vibrationDropdown.itemText != null)
+        {
+            MenuUiFonts.ApplyToText(vibrationDropdown.itemText);
+            vibrationDropdown.itemText.color = Color.white;
+        }
+    }
+
+    void OnDestroy()
+    {
+        if (vibrationDropdown != null)
+        {
+            vibrationDropdown.onValueChanged.RemoveListener(SetVibrationMode);
+        }
     }
 
     static void Bind(Button button, UnityEngine.Events.UnityAction action)
@@ -50,9 +75,9 @@ public class MenuSettingsController : MonoBehaviour
         RefreshUi();
     }
 
-    void SetVibration(bool enabled)
+    void SetVibrationMode(int mode)
     {
-        GameSettings.VibrationEnabled = enabled;
+        GameSettings.VibrationMode = mode;
         RefreshUi();
     }
 
@@ -65,7 +90,12 @@ public class MenuSettingsController : MonoBehaviour
     void RefreshUi()
     {
         SetToggleLines(soundOnLine, soundOffLine, GameSettings.SoundEnabled);
-        SetToggleLines(vibrationOnLine, vibrationOffLine, GameSettings.VibrationEnabled);
+
+        if (vibrationDropdown != null)
+        {
+            vibrationDropdown.SetValueWithoutNotify(GameSettings.VibrationMode);
+            vibrationDropdown.RefreshShownValue();
+        }
 
         SetChoiceLines(
             easyLine,

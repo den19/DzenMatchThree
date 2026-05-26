@@ -40,12 +40,14 @@ public static class MenuUiPrefabsFixer
         }
 
         string yaml = System.IO.File.ReadAllText(menuButtonPath);
-        return yaml.Contains("9541d86e2fd84c1d9990edf0852d74ab");
+        return yaml.Contains("9541d86e2fd84c1d9990edf0852d74ab")
+            || yaml.Contains("e4870c7d0bdddd644a64ab8bc98f83ba");
     }
 
     static void FixPrefab(string path)
     {
         GameObject root = PrefabUtility.LoadPrefabContents(path);
+        RemoveThemedUiElements(root);
         foreach (TMP_Text text in root.GetComponentsInChildren<TMP_Text>(true))
         {
             FixTextComponent(text);
@@ -53,6 +55,23 @@ public static class MenuUiPrefabsFixer
 
         PrefabUtility.SaveAsPrefabAsset(root, path);
         PrefabUtility.UnloadPrefabContents(root);
+    }
+
+    static void RemoveThemedUiElements(GameObject root)
+    {
+        MonoBehaviour[] behaviours = root.GetComponentsInChildren<MonoBehaviour>(true);
+        foreach (MonoBehaviour behaviour in behaviours)
+        {
+            if (behaviour == null)
+            {
+                continue;
+            }
+
+            if (behaviour.GetType().FullName == "SlimUI.ModernMenu.ThemedUIElement")
+            {
+                Object.DestroyImmediate(behaviour);
+            }
+        }
     }
 
     static void FixMainMenuScene()

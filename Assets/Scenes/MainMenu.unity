@@ -909,6 +909,10 @@ PrefabInstance:
       propertyPath: m_text
       value: PLAY
       objectReference: {fileID: 0}
+    - target: {fileID: 1490284861022190158, guid: aabbccdd112233445566778899aabbcc, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
     - target: {fileID: 8100000000000000001, guid: aabbccdd112233445566778899aabbcc, type: 3}
       propertyPath: m_Name
       value: BtnPlay
@@ -978,6 +982,10 @@ PrefabInstance:
     - target: {fileID: 1490284861022190158, guid: aabbccdd112233445566778899aabbcc, type: 3}
       propertyPath: m_text
       value: SETTINGS
+      objectReference: {fileID: 0}
+    - target: {fileID: 1490284861022190158, guid: aabbccdd112233445566778899aabbcc, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
       objectReference: {fileID: 0}
     - target: {fileID: 8100000000000000001, guid: aabbccdd112233445566778899aabbcc, type: 3}
       propertyPath: m_Name
@@ -1049,6 +1057,10 @@ PrefabInstance:
       propertyPath: m_text
       value: QUIT
       objectReference: {fileID: 0}
+    - target: {fileID: 1490284861022190158, guid: aabbccdd112233445566778899aabbcc, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
     - target: {fileID: 8100000000000000001, guid: aabbccdd112233445566778899aabbcc, type: 3}
       propertyPath: m_Name
       value: BtnQuit
@@ -1118,6 +1130,10 @@ PrefabInstance:
     - target: {fileID: 1490284861022190158, guid: aabbccdd112233445566778899aabbcc, type: 3}
       propertyPath: m_text
       value: ABOUT
+      objectReference: {fileID: 0}
+    - target: {fileID: 1490284861022190158, guid: aabbccdd112233445566778899aabbcc, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
       objectReference: {fileID: 0}
     - target: {fileID: 8100000000000000001, guid: aabbccdd112233445566778899aabbcc, type: 3}
       propertyPath: m_Name
@@ -1189,6 +1205,10 @@ PrefabInstance:
       propertyPath: m_text
       value: ACHIEVEMENTS
       objectReference: {fileID: 0}
+    - target: {fileID: 1490284861022190158, guid: aabbccdd112233445566778899aabbcc, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
     - target: {fileID: 8100000000000000001, guid: aabbccdd112233445566778899aabbcc, type: 3}
       propertyPath: m_Name
       value: BtnAchievements
@@ -1258,6 +1278,10 @@ PrefabInstance:
     - target: {fileID: 1490284861022190158, guid: aabbccdd112233445566778899aabbcc, type: 3}
       propertyPath: m_text
       value: STATISTICS
+      objectReference: {fileID: 0}
+    - target: {fileID: 1490284861022190158, guid: aabbccdd112233445566778899aabbcc, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
       objectReference: {fileID: 0}
     - target: {fileID: 8100000000000000001, guid: aabbccdd112233445566778899aabbcc, type: 3}
       propertyPath: m_Name

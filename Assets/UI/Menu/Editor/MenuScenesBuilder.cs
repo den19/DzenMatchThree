@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.IO;
 using TMPro;
 using UnityEditor;
@@ -30,6 +31,28 @@ public static class MenuScenesBuilder
             AddScenesToBuildSettings();
             AssetDatabase.SaveAssets();
             Debug.Log("MenuScenesBuilder: menu sub-scenes created.");
+        }
+        finally
+        {
+            if (!string.IsNullOrEmpty(previousPath))
+            {
+                EditorSceneManager.OpenScene(previousPath);
+            }
+        }
+    }
+
+    [MenuItem("Tools/Menu/Rebuild Settings Menu")]
+    public static void BuildSettingsMenuOnly()
+    {
+        Scene previousScene = EditorSceneManager.GetActiveScene();
+        string previousPath = previousScene.path;
+
+        try
+        {
+            BuildScene("SettingsMenu", "SETTINGS", BuildSettingsContent);
+            AddScenesToBuildSettings();
+            AssetDatabase.SaveAssets();
+            Debug.Log("MenuScenesBuilder: SettingsMenu rebuilt with vibration dropdown.");
         }
         finally
         {
@@ -126,12 +149,12 @@ public static class MenuScenesBuilder
         MenuSettingsController controller = root.AddComponent<MenuSettingsController>();
 
         var soundRow = CreateToggleRow(root.transform, "In-Game Sound", "On", "Off");
-        var vibrationRow = CreateToggleRow(root.transform, "Vibration", "On", "Off");
+        TMP_Dropdown vibrationDropdown = CreateDropdownRow(root.transform, "Vibration");
         var difficultyRow = CreateChoiceRow(root.transform, "Difficulty", "Easy", "Medium", "Hard");
 
         SerializedObject so = new SerializedObject(controller);
         BindToggle(so, soundRow, "sound");
-        BindToggle(so, vibrationRow, "vibration");
+        so.FindProperty("vibrationDropdown").objectReferenceValue = vibrationDropdown;
         BindChoice(so, difficultyRow, "easy", "medium", "hard");
         so.ApplyModifiedPropertiesWithoutUndo();
     }
@@ -227,6 +250,170 @@ public static class MenuScenesBuilder
         refs.option2 = CreateOptionButton(options, o2, out refs.line2);
         refs.option3 = CreateOptionButton(options, o3, out refs.line3);
         return refs;
+    }
+
+    static TMP_Dropdown CreateDropdownRow(Transform parent, string label)
+    {
+        GameObject row = CreateRow(parent, label, 120f);
+        Transform options = row.transform.Find("Options");
+        return CreateStyledVibrationDropdown(options);
+    }
+
+    const float VibrationDropdownItemHeight = 72f;
+    const float VibrationDropdownListHeight = 520f;
+    const float VibrationDropdownItemFontSize = 26f;
+
+    static TMP_Dropdown CreateStyledVibrationDropdown(Transform parent)
+    {
+        Sprite uiSprite = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/UISprite.psd");
+        Sprite dropdownArrow = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/DropdownArrow.psd");
+        Color gold = new Color(1f, 0.6862745f, 0f, 1f);
+        Color darkBg = new Color(0.0627451f, 0.07450981f, 0.11764706f, 0.95f);
+
+        GameObject root = new GameObject("VibrationDropdown", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(TMP_Dropdown));
+        root.transform.SetParent(parent, false);
+
+        LayoutElement layoutElement = root.AddComponent<LayoutElement>();
+        layoutElement.minHeight = 72f;
+        layoutElement.preferredHeight = 72f;
+        layoutElement.flexibleWidth = 1f;
+
+        Image rootImage = root.GetComponent<Image>();
+        rootImage.sprite = uiSprite;
+        rootImage.type = Image.Type.Sliced;
+        rootImage.color = gold;
+
+        GameObject labelGo = CreateTextBlock(root.transform, "Label", GameSettings.VibrationModeLabels[GameSettings.VibrationModeOn], 24);
+        RectTransform labelRect = labelGo.GetComponent<RectTransform>();
+        labelRect.anchorMin = Vector2.zero;
+        labelRect.anchorMax = Vector2.one;
+        labelRect.offsetMin = new Vector2(16f, 8f);
+        labelRect.offsetMax = new Vector2(-36f, -8f);
+        TextMeshProUGUI captionText = labelGo.GetComponent<TextMeshProUGUI>();
+        captionText.alignment = TextAlignmentOptions.MidlineLeft;
+        captionText.color = new Color(0.08f, 0.1f, 0.16f, 1f);
+        captionText.raycastTarget = false;
+
+        GameObject arrowGo = new GameObject("Arrow", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+        arrowGo.transform.SetParent(root.transform, false);
+        Image arrowImage = arrowGo.GetComponent<Image>();
+        arrowImage.sprite = dropdownArrow;
+        arrowImage.color = Color.white;
+        RectTransform arrowRect = arrowGo.GetComponent<RectTransform>();
+        arrowRect.anchorMin = new Vector2(1f, 0.5f);
+        arrowRect.anchorMax = new Vector2(1f, 0.5f);
+        arrowRect.pivot = new Vector2(1f, 0.5f);
+        arrowRect.sizeDelta = new Vector2(20f, 20f);
+        arrowRect.anchoredPosition = new Vector2(-16f, 0f);
+
+        GameObject template = new GameObject("Template", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(ScrollRect));
+        template.transform.SetParent(root.transform, false);
+        template.SetActive(false);
+
+        Image templateImage = template.GetComponent<Image>();
+        templateImage.sprite = uiSprite;
+        templateImage.type = Image.Type.Sliced;
+        templateImage.color = darkBg;
+
+        RectTransform templateRect = template.GetComponent<RectTransform>();
+        templateRect.anchorMin = new Vector2(0f, 0f);
+        templateRect.anchorMax = new Vector2(1f, 0f);
+        templateRect.pivot = new Vector2(0.5f, 1f);
+        templateRect.anchoredPosition = Vector2.zero;
+        templateRect.sizeDelta = new Vector2(0f, VibrationDropdownListHeight);
+
+        ScrollRect scrollRect = template.GetComponent<ScrollRect>();
+        scrollRect.horizontal = false;
+        scrollRect.movementType = ScrollRect.MovementType.Clamped;
+
+        GameObject viewport = new GameObject("Viewport", typeof(RectTransform), typeof(CanvasRenderer), typeof(RectMask2D));
+        viewport.transform.SetParent(template.transform, false);
+        StretchFull(viewport.GetComponent<RectTransform>());
+
+        GameObject content = new GameObject("Content", typeof(RectTransform), typeof(VerticalLayoutGroup), typeof(ContentSizeFitter));
+        content.transform.SetParent(viewport.transform, false);
+        RectTransform contentRect = content.GetComponent<RectTransform>();
+        contentRect.anchorMin = new Vector2(0f, 1f);
+        contentRect.anchorMax = new Vector2(1f, 1f);
+        contentRect.pivot = new Vector2(0.5f, 1f);
+        contentRect.anchoredPosition = Vector2.zero;
+        contentRect.sizeDelta = new Vector2(0f, 0f);
+
+        VerticalLayoutGroup contentLayout = content.GetComponent<VerticalLayoutGroup>();
+        contentLayout.spacing = 4f;
+        contentLayout.childControlWidth = true;
+        contentLayout.childControlHeight = true;
+        contentLayout.childForceExpandWidth = true;
+        contentLayout.childForceExpandHeight = false;
+
+        ContentSizeFitter contentFitter = content.GetComponent<ContentSizeFitter>();
+        contentFitter.horizontalFit = ContentSizeFitter.FitMode.Unconstrained;
+        contentFitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+
+        scrollRect.viewport = viewport.GetComponent<RectTransform>();
+        scrollRect.content = contentRect;
+
+        GameObject item = new GameObject("Item", typeof(RectTransform), typeof(Toggle));
+        item.transform.SetParent(content.transform, false);
+        RectTransform itemRect = item.GetComponent<RectTransform>();
+        itemRect.anchorMin = new Vector2(0f, 0.5f);
+        itemRect.anchorMax = new Vector2(1f, 0.5f);
+        itemRect.pivot = new Vector2(0.5f, 0.5f);
+        itemRect.sizeDelta = new Vector2(0f, VibrationDropdownItemHeight);
+
+        LayoutElement itemLayout = item.AddComponent<LayoutElement>();
+        itemLayout.minHeight = VibrationDropdownItemHeight;
+        itemLayout.preferredHeight = VibrationDropdownItemHeight;
+
+        Toggle itemToggle = item.GetComponent<Toggle>();
+        itemToggle.transition = Selectable.Transition.ColorTint;
+
+        GameObject itemBackground = new GameObject("Item Background", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+        itemBackground.transform.SetParent(item.transform, false);
+        StretchFull(itemBackground.GetComponent<RectTransform>());
+        Image itemBackgroundImage = itemBackground.GetComponent<Image>();
+        itemBackgroundImage.sprite = uiSprite;
+        itemBackgroundImage.type = Image.Type.Sliced;
+        itemBackgroundImage.color = new Color(0.15f, 0.17f, 0.25f, 1f);
+        itemToggle.targetGraphic = itemBackgroundImage;
+
+        ColorBlock toggleColors = itemToggle.colors;
+        toggleColors.normalColor = itemBackgroundImage.color;
+        toggleColors.highlightedColor = new Color(1f, 0.8f, 0.4f, 1f);
+        toggleColors.pressedColor = new Color(0.85f, 0.55f, 0f, 1f);
+        toggleColors.selectedColor = gold;
+        itemToggle.colors = toggleColors;
+
+        GameObject itemLabelGo = CreateTextBlock(item.transform, "Item Label", "Option", VibrationDropdownItemFontSize);
+        RectTransform itemLabelRect = itemLabelGo.GetComponent<RectTransform>();
+        StretchFull(itemLabelRect);
+        itemLabelRect.offsetMin = new Vector2(12f, 2f);
+        itemLabelRect.offsetMax = new Vector2(-12f, -2f);
+        TextMeshProUGUI itemText = itemLabelGo.GetComponent<TextMeshProUGUI>();
+        itemText.alignment = TextAlignmentOptions.MidlineLeft;
+        itemText.color = Color.white;
+        itemText.raycastTarget = false;
+
+        TMP_Dropdown dropdown = root.GetComponent<TMP_Dropdown>();
+        dropdown.targetGraphic = rootImage;
+        dropdown.captionText = captionText;
+        dropdown.itemText = itemText;
+        dropdown.template = templateRect;
+
+        ColorBlock dropdownColors = dropdown.colors;
+        dropdownColors.highlightedColor = new Color(1f, 0.8f, 0.4f, 1f);
+        dropdownColors.pressedColor = new Color(0.85f, 0.55f, 0f, 1f);
+        dropdown.colors = dropdownColors;
+
+        dropdown.options = new List<TMP_Dropdown.OptionData>();
+        foreach (string optionLabel in GameSettings.VibrationModeLabels)
+        {
+            dropdown.options.Add(new TMP_Dropdown.OptionData(optionLabel));
+        }
+
+        dropdown.value = GameSettings.VibrationModeOn;
+        dropdown.RefreshShownValue();
+        return dropdown;
     }
 
     static GameObject CreateRow(Transform parent, string label, float height)
