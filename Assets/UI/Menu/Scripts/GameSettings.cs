@@ -6,6 +6,7 @@ using UnityEngine;
 public static class GameSettings
 {
     const string SoundKey = "SoundEnabled";
+    const string MasterVolumeKey = "MasterVolume";
     const string VibrationModeKey = "VibrationMode";
     const string LegacyVibrationKey = "VibrationEnabled";
     const string DifficultyKey = "Difficulty";
@@ -39,6 +40,27 @@ public static class GameSettings
             PlayerPrefs.SetInt(SoundKey, value ? 1 : 0);
             PlayerPrefs.Save();
         }
+    }
+
+    public static float MasterVolume
+    {
+        get => Mathf.Clamp01(PlayerPrefs.GetFloat(MasterVolumeKey, 1f));
+        set
+        {
+            PlayerPrefs.SetFloat(MasterVolumeKey, Mathf.Clamp01(value));
+            PlayerPrefs.Save();
+        }
+    }
+
+    public static float GetEffectiveVolume()
+    {
+        return SoundEnabled ? MasterVolume : 0f;
+    }
+
+    /// <summary>Placeholder until a separate music volume setting is added.</summary>
+    public static float GetMusicVolume()
+    {
+        return GetEffectiveVolume();
     }
 
     public static int VibrationMode

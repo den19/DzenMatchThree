@@ -16,6 +16,16 @@ public static class MenuScenesBuilder
     const string ShellPrefabPath = "Assets/UI/Menu/Prefabs/MenuSceneShell.prefab";
     const string InputActionsPath = "Assets/InputSystem_Actions.inputactions";
 
+    const float SettingsLabelFontSize = 34f;
+    const float SettingsControlFontSize = 29f;
+    const float SettingsRowHeightToggle = 144f;
+    const float SettingsRowHeightChoice = 180f;
+    const float SettingsRowHeightSlider = 86f;
+    const float SettingsVolumeValueWidth = 72f;
+    const float VibrationDropdownItemHeight = 86f;
+    const float VibrationDropdownListHeight = 624f;
+    const float VibrationDropdownItemFontSize = 31f;
+
     [MenuItem("Tools/Menu/Build Menu Scenes")]
     public static void BuildAll()
     {
@@ -52,7 +62,7 @@ public static class MenuScenesBuilder
             BuildScene("SettingsMenu", "SETTINGS", BuildSettingsContent);
             AddScenesToBuildSettings();
             AssetDatabase.SaveAssets();
-            Debug.Log("MenuScenesBuilder: SettingsMenu rebuilt with vibration dropdown.");
+            Debug.Log("MenuScenesBuilder: SettingsMenu rebuilt.");
         }
         finally
         {
@@ -149,11 +159,15 @@ public static class MenuScenesBuilder
         MenuSettingsController controller = root.AddComponent<MenuSettingsController>();
 
         var soundRow = CreateToggleRow(root.transform, "In-Game Sound", "On", "Off");
+        SliderRowRefs volumeRow = CreateSliderRow(root.transform, "Volume");
         TMP_Dropdown vibrationDropdown = CreateDropdownRow(root.transform, "Vibration");
         var difficultyRow = CreateChoiceRow(root.transform, "Difficulty", "Easy", "Medium", "Hard");
 
         SerializedObject so = new SerializedObject(controller);
         BindToggle(so, soundRow, "sound");
+        so.FindProperty("volumeSlider").objectReferenceValue = volumeRow.slider;
+        so.FindProperty("volumeValueLabel").objectReferenceValue = volumeRow.valueLabel;
+        so.FindProperty("volumeSliderGroup").objectReferenceValue = volumeRow.sliderGroup;
         so.FindProperty("vibrationDropdown").objectReferenceValue = vibrationDropdown;
         BindChoice(so, difficultyRow, "easy", "medium", "hard");
         so.ApplyModifiedPropertiesWithoutUndo();
@@ -229,9 +243,16 @@ public static class MenuScenesBuilder
         public GameObject line3;
     }
 
+    struct SliderRowRefs
+    {
+        public Slider slider;
+        public TMP_Text valueLabel;
+        public CanvasGroup sliderGroup;
+    }
+
     static ToggleRowRefs CreateToggleRow(Transform parent, string label, string onLabel, string offLabel)
     {
-        GameObject row = CreateRow(parent, label, 120f);
+        GameObject row = CreateRow(parent, label, SettingsRowHeightToggle);
         Transform options = row.transform.Find("Options");
 
         ToggleRowRefs refs = new ToggleRowRefs();
@@ -242,7 +263,7 @@ public static class MenuScenesBuilder
 
     static ChoiceRowRefs CreateChoiceRow(Transform parent, string label, string o1, string o2, string o3)
     {
-        GameObject row = CreateRow(parent, label, 150f);
+        GameObject row = CreateRow(parent, label, SettingsRowHeightChoice);
         Transform options = row.transform.Find("Options");
 
         ChoiceRowRefs refs = new ChoiceRowRefs();
@@ -254,36 +275,164 @@ public static class MenuScenesBuilder
 
     static TMP_Dropdown CreateDropdownRow(Transform parent, string label)
     {
-        GameObject row = CreateRow(parent, label, 120f);
+        GameObject row = CreateRow(parent, label, SettingsRowHeightToggle);
         Transform options = row.transform.Find("Options");
         return CreateStyledVibrationDropdown(options);
     }
 
-    const float VibrationDropdownItemHeight = 72f;
-    const float VibrationDropdownListHeight = 520f;
-    const float VibrationDropdownItemFontSize = 26f;
+    static SliderRowRefs CreateSliderRow(Transform parent, string label)
+    {
+        GameObject row = CreateRow(parent, label, SettingsRowHeightSlider);
+        ApplySliderRowLayout(row);
+
+        Transform options = row.transform.Find("Options");
+        options.name = "VolumeOptions";
+        ConfigureVolumeOptionsLayout(options);
+
+        SliderRowRefs refs = new SliderRowRefs();
+        refs.slider = CreateStyledVolumeSlider(options, out refs.valueLabel, out refs.sliderGroup);
+        return refs;
+    }
+
+    static void ConfigureVolumeOptionsLayout(Transform options)
+    {
+        HorizontalLayoutGroup layout = options.GetComponent<HorizontalLayoutGroup>();
+        layout.childForceExpandWidth = false;
+        layout.childForceExpandHeight = true;
+        layout.childAlignment = TextAnchor.MiddleRight;
+        layout.spacing = 8f;
+    }
+
+    static void ApplySliderRowLayout(GameObject row)
+    {
+        foreach (Transform child in row.transform)
+        {
+            LayoutElement layout = child.GetComponent<LayoutElement>();
+            if (layout == null)
+            {
+                continue;
+            }
+
+            if (child.name == "Options")
+            {
+                layout.flexibleWidth = 4f;
+            }
+            else
+            {
+                layout.flexibleWidth = 0.5f;
+            }
+        }
+    }
+
+    static Slider CreateStyledVolumeSlider(Transform parent, out TMP_Text valueLabel, out CanvasGroup sliderGroup)
+    {
+        Sprite uiSprite = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/UISprite.psd");
+        Sprite knobSprite = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/Knob.psd");
+        GameObject sliderRoot = new GameObject("VolumeSlider", typeof(RectTransform), typeof(CanvasGroup));
+        sliderRoot.transform.SetParent(parent, false);
+        sliderGroup = sliderRoot.GetComponent<CanvasGroup>();
+
+        LayoutElement sliderLayout = sliderRoot.AddComponent<LayoutElement>();
+        sliderLayout.minHeight = SettingsRowHeightSlider;
+        sliderLayout.preferredHeight = SettingsRowHeightSlider;
+        sliderLayout.flexibleWidth = 1f;
+        sliderLayout.minWidth = 0f;
+
+        GameObject valueLabelGo = CreateTextBlock(parent, "VolumeValue", "100%", SettingsControlFontSize);
+        LayoutElement valueLayout = valueLabelGo.AddComponent<LayoutElement>();
+        valueLayout.minWidth = SettingsVolumeValueWidth;
+        valueLayout.preferredWidth = SettingsVolumeValueWidth;
+        valueLayout.flexibleWidth = 0f;
+        valueLabel = valueLabelGo.GetComponent<TextMeshProUGUI>();
+        valueLabel.alignment = TextAlignmentOptions.MidlineRight;
+
+        GameObject sliderGo = new GameObject("Slider", typeof(RectTransform), typeof(Slider));
+        sliderGo.transform.SetParent(sliderRoot.transform, false);
+        RectTransform sliderRect = sliderGo.GetComponent<RectTransform>();
+        StretchFull(sliderRect);
+        sliderRect.offsetMin = new Vector2(0f, 16f);
+        sliderRect.offsetMax = new Vector2(0f, -16f);
+
+        GameObject background = new GameObject("Background", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+        background.transform.SetParent(sliderGo.transform, false);
+        StretchFull(background.GetComponent<RectTransform>());
+        Image backgroundImage = background.GetComponent<Image>();
+        backgroundImage.sprite = uiSprite;
+        backgroundImage.type = Image.Type.Sliced;
+        backgroundImage.color = MenuUiColors.SliderTrack;
+
+        GameObject fillArea = new GameObject("Fill Area", typeof(RectTransform));
+        fillArea.transform.SetParent(sliderGo.transform, false);
+        RectTransform fillAreaRect = fillArea.GetComponent<RectTransform>();
+        fillAreaRect.anchorMin = new Vector2(0f, 0.25f);
+        fillAreaRect.anchorMax = new Vector2(1f, 0.75f);
+        fillAreaRect.offsetMin = new Vector2(8f, 0f);
+        fillAreaRect.offsetMax = new Vector2(-8f, 0f);
+
+        GameObject fill = new GameObject("Fill", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+        fill.transform.SetParent(fillArea.transform, false);
+        StretchFull(fill.GetComponent<RectTransform>());
+        Image fillImage = fill.GetComponent<Image>();
+        fillImage.sprite = uiSprite;
+        fillImage.type = Image.Type.Sliced;
+        fillImage.color = MenuUiColors.GoldPrimary;
+
+        GameObject handleArea = new GameObject("Handle Slide Area", typeof(RectTransform));
+        handleArea.transform.SetParent(sliderGo.transform, false);
+        RectTransform handleAreaRect = handleArea.GetComponent<RectTransform>();
+        StretchFull(handleAreaRect);
+        handleAreaRect.offsetMin = new Vector2(8f, 0f);
+        handleAreaRect.offsetMax = new Vector2(-8f, 0f);
+
+        GameObject handle = new GameObject("Handle", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+        handle.transform.SetParent(handleArea.transform, false);
+        RectTransform handleRect = handle.GetComponent<RectTransform>();
+        handleRect.sizeDelta = new Vector2(32f, 32f);
+        Image handleImage = handle.GetComponent<Image>();
+        handleImage.sprite = knobSprite;
+        handleImage.color = MenuUiColors.SliderHandle;
+
+        Slider slider = sliderGo.GetComponent<Slider>();
+        slider.fillRect = fill.GetComponent<RectTransform>();
+        slider.handleRect = handleRect;
+        slider.targetGraphic = handleImage;
+        slider.direction = Slider.Direction.LeftToRight;
+        slider.minValue = 0f;
+        slider.maxValue = 1f;
+        slider.wholeNumbers = false;
+        slider.value = GameSettings.MasterVolume;
+
+        ColorBlock colors = slider.colors;
+        colors.normalColor = MenuUiColors.SliderHandle;
+        colors.highlightedColor = MenuUiColors.SliderHandleHighlight;
+        colors.pressedColor = MenuUiColors.GoldPressed;
+        colors.selectedColor = MenuUiColors.SliderHandle;
+        colors.disabledColor = new Color(0.6f, 0.6f, 0.6f, 0.5f);
+        slider.colors = colors;
+
+        return slider;
+    }
 
     static TMP_Dropdown CreateStyledVibrationDropdown(Transform parent)
     {
         Sprite uiSprite = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/UISprite.psd");
         Sprite dropdownArrow = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/DropdownArrow.psd");
-        Color gold = new Color(1f, 0.6862745f, 0f, 1f);
         Color darkBg = new Color(0.0627451f, 0.07450981f, 0.11764706f, 0.95f);
 
         GameObject root = new GameObject("VibrationDropdown", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(TMP_Dropdown));
         root.transform.SetParent(parent, false);
 
         LayoutElement layoutElement = root.AddComponent<LayoutElement>();
-        layoutElement.minHeight = 72f;
-        layoutElement.preferredHeight = 72f;
+        layoutElement.minHeight = VibrationDropdownItemHeight;
+        layoutElement.preferredHeight = VibrationDropdownItemHeight;
         layoutElement.flexibleWidth = 1f;
 
         Image rootImage = root.GetComponent<Image>();
         rootImage.sprite = uiSprite;
         rootImage.type = Image.Type.Sliced;
-        rootImage.color = gold;
+        rootImage.color = MenuUiColors.GoldPrimary;
 
-        GameObject labelGo = CreateTextBlock(root.transform, "Label", GameSettings.VibrationModeLabels[GameSettings.VibrationModeOn], 24);
+        GameObject labelGo = CreateTextBlock(root.transform, "Label", GameSettings.VibrationModeLabels[GameSettings.VibrationModeOn], SettingsControlFontSize);
         RectTransform labelRect = labelGo.GetComponent<RectTransform>();
         labelRect.anchorMin = Vector2.zero;
         labelRect.anchorMax = Vector2.one;
@@ -379,9 +528,9 @@ public static class MenuScenesBuilder
 
         ColorBlock toggleColors = itemToggle.colors;
         toggleColors.normalColor = itemBackgroundImage.color;
-        toggleColors.highlightedColor = new Color(1f, 0.8f, 0.4f, 1f);
-        toggleColors.pressedColor = new Color(0.85f, 0.55f, 0f, 1f);
-        toggleColors.selectedColor = gold;
+        toggleColors.highlightedColor = MenuUiColors.GoldHighlight;
+        toggleColors.pressedColor = MenuUiColors.GoldPressed;
+        toggleColors.selectedColor = MenuUiColors.GoldPrimary;
         itemToggle.colors = toggleColors;
 
         GameObject itemLabelGo = CreateTextBlock(item.transform, "Item Label", "Option", VibrationDropdownItemFontSize);
@@ -401,8 +550,8 @@ public static class MenuScenesBuilder
         dropdown.template = templateRect;
 
         ColorBlock dropdownColors = dropdown.colors;
-        dropdownColors.highlightedColor = new Color(1f, 0.8f, 0.4f, 1f);
-        dropdownColors.pressedColor = new Color(0.85f, 0.55f, 0f, 1f);
+        dropdownColors.highlightedColor = MenuUiColors.GoldHighlight;
+        dropdownColors.pressedColor = MenuUiColors.GoldPressed;
         dropdown.colors = dropdownColors;
 
         dropdown.options = new List<TMP_Dropdown.OptionData>();
@@ -432,7 +581,7 @@ public static class MenuScenesBuilder
         layout.childForceExpandWidth = true;
         layout.childForceExpandHeight = true;
 
-        GameObject labelGo = CreateTextBlock(row.transform, label, label, 28);
+        GameObject labelGo = CreateTextBlock(row.transform, label, label, SettingsLabelFontSize);
         LayoutElement labelLayout = labelGo.AddComponent<LayoutElement>();
         labelLayout.flexibleWidth = 1.2f;
 
@@ -457,18 +606,18 @@ public static class MenuScenesBuilder
         buttonGo.transform.SetParent(parent, false);
 
         Image image = buttonGo.GetComponent<Image>();
-        image.color = new Color(1f, 0.6862745f, 0f, 1f);
+        image.color = MenuUiColors.GoldPrimary;
         image.sprite = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/UISprite.psd");
         image.type = Image.Type.Sliced;
 
         Button button = buttonGo.GetComponent<Button>();
         buttonGo.AddComponent<MenuButtonSfx>();
         ColorBlock colors = button.colors;
-        colors.highlightedColor = new Color(1f, 0.8f, 0.4f, 1f);
-        colors.pressedColor = new Color(0.85f, 0.55f, 0f, 1f);
+        colors.highlightedColor = MenuUiColors.GoldHighlight;
+        colors.pressedColor = MenuUiColors.GoldPressed;
         button.colors = colors;
 
-        GameObject labelGo = CreateTextBlock(buttonGo.transform, "Label", text, 24);
+        GameObject labelGo = CreateTextBlock(buttonGo.transform, "Label", text, SettingsControlFontSize);
         StretchFull(labelGo.GetComponent<RectTransform>());
 
         underline = new GameObject("Underline", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));

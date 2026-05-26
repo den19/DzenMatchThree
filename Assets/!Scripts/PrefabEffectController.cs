@@ -175,10 +175,7 @@ public class PrefabEffectController : MonoBehaviour
         {
             if (play)
             {
-                if (GameSettings.SoundEnabled)
-                {
-                    audioSource.Play();
-                }
+                GameAudio.Play(audioSource);
             }
             else
             {

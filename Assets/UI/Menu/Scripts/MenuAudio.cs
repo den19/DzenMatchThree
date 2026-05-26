@@ -38,21 +38,21 @@ public class MenuAudio : MonoBehaviour
 
     public static void PlayClick()
     {
-        if (!GameSettings.SoundEnabled || instance == null || instance.clickClip == null)
+        if (!GameAudio.CanPlay || instance == null || instance.clickClip == null)
         {
             return;
         }
 
-        instance.source.PlayOneShot(instance.clickClip, instance.clickVolume);
+        instance.source.PlayOneShot(instance.clickClip, instance.clickVolume * GameAudio.EffectiveVolume);
     }
 
     public static void PlayNavigate()
     {
-        if (!GameSettings.SoundEnabled || instance == null || instance.navigateClip == null)
+        if (!GameAudio.CanPlay || instance == null || instance.navigateClip == null)
         {
             return;
         }
 
-        instance.source.PlayOneShot(instance.navigateClip, instance.navigateVolume);
+        instance.source.PlayOneShot(instance.navigateClip, instance.navigateVolume * GameAudio.EffectiveVolume);
     }
 }

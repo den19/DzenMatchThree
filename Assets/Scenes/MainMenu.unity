@@ -400,7 +400,7 @@ MonoBehaviour:
   level1ScoreThreshold: 500
   level2ScoreThreshold: 750
   level3ScoreThreshold: 1000
-  vibrationDuration: 2
+  vibrationDuration: 1
   defaultUiFont: {fileID: 0}
 --- !u!4 &843600533
 Transform:

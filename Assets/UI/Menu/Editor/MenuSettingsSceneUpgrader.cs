@@ -11,7 +11,7 @@ using UnityEngine.SceneManagement;
 public static class MenuSettingsSceneUpgrader
 {
     const string SettingsScenePath = "Assets/UI/Menu/Scenes/SettingsMenu.unity";
-    const string SessionKey = "MenuSettingsVibrationDropdownUpgraded_v3";
+    const string SessionKey = "MenuSettingsVibrationDropdownUpgraded_v7";
 
     static MenuSettingsSceneUpgrader()
     {
@@ -62,6 +62,12 @@ public static class MenuSettingsSceneUpgrader
         return yaml.Contains("vibrationOnButton:")
             || !yaml.Contains("vibrationDropdown:")
             || !yaml.Contains("RectMask2D")
-            || yaml.Contains("m_PreferredHeight: 40");
+            || !yaml.Contains("volumeSlider:")
+            || yaml.Contains("m_PreferredHeight: 40")
+            || yaml.Contains("m_fontSize: 28")
+            || yaml.Contains("m_fontSize: 24")
+            || yaml.Contains("m_fontSize: 26")
+            || yaml.Contains("g: 0.6862745")
+            || !yaml.Contains("VolumeOptions");
     }
 }
