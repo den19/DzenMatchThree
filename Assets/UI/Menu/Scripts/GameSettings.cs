@@ -1,8 +1,7 @@
 using UnityEngine;
 
 /// <summary>
-/// Stub game settings persisted via PlayerPrefs.
-/// Logic will be wired into gameplay in a later phase.
+/// Game settings persisted via PlayerPrefs.
 /// </summary>
 public static class GameSettings
 {
@@ -51,6 +50,19 @@ public static class GameSettings
             case DifficultyEasy: return "Easy";
             case DifficultyHard: return "Hard";
             default: return "Medium";
+        }
+    }
+
+    public static int ApplyDifficultyToScoreThreshold(int baseThreshold)
+    {
+        switch (Difficulty)
+        {
+            case DifficultyEasy:
+                return Mathf.RoundToInt(baseThreshold * 0.85f);
+            case DifficultyHard:
+                return Mathf.RoundToInt(baseThreshold * 1.15f);
+            default:
+                return baseThreshold;
         }
     }
 }

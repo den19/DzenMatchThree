@@ -82,7 +82,7 @@ public class GameManager : MonoBehaviour
     private void CheckLevelProgression()
     {
         LevelConfiguration.LevelData currentLevel = GetCurrentLevelConfig();
-        if (currentLevel != null && currentScore >= currentLevel.scoreThreshold)
+        if (currentLevel != null && currentScore >= GameSettings.ApplyDifficultyToScoreThreshold(currentLevel.scoreThreshold))
         {
             // Предотвращаем многократный повторный вызов при продолжающихся матчах
             if (GameObject.Find("CompletionOverlay") != null) return;
@@ -120,7 +120,7 @@ public class GameManager : MonoBehaviour
     {
         currentLevelIndex = 0;
         currentScore = 0;
-        SceneManager.LoadScene("MainMenu");
+        MenuNavigation.GoToMainMenu();
     }
 
     public void RestartCurrentLevel()
@@ -319,6 +319,11 @@ public class GameManager : MonoBehaviour
 
     private void TriggerVibration()
     {
+        if (!GameSettings.VibrationEnabled)
+        {
+            return;
+        }
+
 #if UNITY_ANDROID && !UNITY_EDITOR
         try
         {

@@ -173,8 +173,17 @@ public class PrefabEffectController : MonoBehaviour
         var audioSources = effect.GetComponentsInChildren<AudioSource>();
         foreach (var audioSource in audioSources)
         {
-            if (play) audioSource.Play();
-            else audioSource.Stop();
+            if (play)
+            {
+                if (GameSettings.SoundEnabled)
+                {
+                    audioSource.Play();
+                }
+            }
+            else
+            {
+                audioSource.Stop();
+            }
         }
     }
 }

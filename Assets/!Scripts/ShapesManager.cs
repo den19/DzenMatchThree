@@ -553,7 +553,7 @@ public class ShapesManager : MonoBehaviour
             {
                 rows = config.rows;
                 columns = config.columns;
-                target = config.scoreThreshold;
+                target = GameSettings.ApplyDifficultyToScoreThreshold(config.scoreThreshold);
             }
         }
 

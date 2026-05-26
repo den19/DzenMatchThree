@@ -24,6 +24,11 @@ public class SoundManager : MonoBehaviour {
 
     public void PlayCrincle()
     {
+        if (!GameSettings.SoundEnabled || crincle == null)
+        {
+            return;
+        }
+
         crincle.Play();
     }
 }
