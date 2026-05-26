@@ -137,6 +137,7 @@ GameObject:
   - component: {fileID: 2000000043}
   - component: {fileID: 2000000044}
   - component: {fileID: 2000000045}
+  - component: {fileID: 2000000046}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -452,6 +453,7 @@ MonoBehaviour:
   aboutButton: {fileID: 0}
   achievementsButton: {fileID: 0}
   statisticsButton: {fileID: 0}
+  playerNamePrompt: {fileID: 0}
 --- !u!4 &1070128927
 Transform:
   m_ObjectHideFlags: 0
@@ -869,6 +871,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MenuTransition
   fadeInDuration: 0.28
   fadeOutDuration: 0.22
+  fadeInFallbackSeconds: 0.75
 --- !u!114 &2000000044
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -897,6 +900,23 @@ MonoBehaviour:
   navigateClip: {fileID: 8300000, guid: c12d40421acc84a4b90823d6080bbad1, type: 3}
   clickVolume: 0.85
   navigateVolume: 0.7
+--- !u!114 &2000000046
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 245310178}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fcc9c751930ae144094afd6556ffd8b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuPlayerNamePrompt
+  rootCanvas: {fileID: 0}
+  dialogRoot: {fileID: 0}
+  nameInput: {fileID: 0}
+  errorLabel: {fileID: 0}
+  confirmButton: {fileID: 0}
 --- !u!1001 &20000001001
 PrefabInstance:
   m_ObjectHideFlags: 0

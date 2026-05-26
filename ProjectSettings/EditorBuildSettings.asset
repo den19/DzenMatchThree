@@ -29,6 +29,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/UI/Menu/Scenes/StatisticsMenu.unity
     guid: acaae3c9f7de58d4ca44728217f56b11
+  - enabled: 1
+    path: Assets/UI/Menu/Scenes/LevelSelectMenu.unity
+    guid: 1e130e2128ef5c3429ee2812164fb109
   m_configObjects:
     com.unity.adaptivePerformance.basic.provider_settings: {fileID: 11400000, guid: 6545d4853388ef847ac4b3ddb5422663, type: 2}
     com.unity.adaptiveperformance.loader_settings: {fileID: 11400000, guid: 2e9666c292842c349a8fd49160c2ec19, type: 2}

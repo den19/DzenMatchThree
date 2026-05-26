@@ -91,6 +91,10 @@ public static class MenuPolishInstaller
         if (canvas != null)
         {
             InstallOnCanvas(canvas.gameObject);
+            if (canvas.GetComponent<MenuPlayerNamePrompt>() == null)
+            {
+                canvas.gameObject.AddComponent<MenuPlayerNamePrompt>();
+            }
         }
 
         EditorSceneManager.SaveScene(scene);

@@ -11,7 +11,7 @@ using UnityEngine.SceneManagement;
 public static class MenuSettingsSceneUpgrader
 {
     const string SettingsScenePath = "Assets/UI/Menu/Scenes/SettingsMenu.unity";
-    const string SessionKey = "MenuSettingsVibrationDropdownUpgraded_v7";
+    const string SessionKey = "MenuSettingsVibrationDropdownUpgraded_v8";
 
     static MenuSettingsSceneUpgrader()
     {

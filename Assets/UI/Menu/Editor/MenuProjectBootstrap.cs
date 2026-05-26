@@ -6,6 +6,7 @@ public static class MenuProjectBootstrap
 {
     static readonly string[] RequiredScenes =
     {
+        "Assets/UI/Menu/Scenes/LevelSelectMenu.unity",
         "Assets/UI/Menu/Scenes/SettingsMenu.unity",
         "Assets/UI/Menu/Scenes/AboutMenu.unity",
         "Assets/UI/Menu/Scenes/AchievementsMenu.unity",

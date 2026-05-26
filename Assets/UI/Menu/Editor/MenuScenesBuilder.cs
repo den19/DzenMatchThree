@@ -34,6 +34,7 @@ public static class MenuScenesBuilder
 
         try
         {
+            BuildScene("LevelSelectMenu", "SELECT LEVEL", BuildLevelSelectContent);
             BuildScene("SettingsMenu", "SETTINGS", BuildSettingsContent);
             BuildScene("AboutMenu", "ABOUT", BuildAboutContent);
             BuildScene("AchievementsMenu", "ACHIEVEMENTS", BuildAchievementsContent);
@@ -191,11 +192,84 @@ public static class MenuScenesBuilder
 
     static void BuildStatisticsContent(Transform parent)
     {
-        CreateStub(parent, "Statistics",
-            "Games played: —\n" +
-            "Best score: —\n" +
-            "Levels cleared: —\n\n" +
-            "Stats tracking arrives in a future update.");
+        GameObject panel = CreateTextBlock(parent, "StatisticsBody", "Loading statistics...", 30);
+        TextMeshProUGUI bodyText = panel.GetComponent<TextMeshProUGUI>();
+        bodyText.alignment = TextAlignmentOptions.TopLeft;
+        LayoutElement layout = panel.AddComponent<LayoutElement>();
+
+        layout.flexibleWidth = 1f;
+        layout.flexibleHeight = 1f;
+
+        MenuStatisticsController controller = panel.AddComponent<MenuStatisticsController>();
+        SerializedObject so = new SerializedObject(controller);
+        so.FindProperty("bodyLabel").objectReferenceValue = bodyText;
+        so.ApplyModifiedPropertiesWithoutUndo();
+    }
+
+    static void BuildLevelSelectContent(Transform parent)
+    {
+        GameObject root = CreateVerticalGroup(parent, "LevelSelectContent", 20f);
+        MenuLevelSelectController controller = root.AddComponent<MenuLevelSelectController>();
+
+        Button[] buttons = new Button[GameProgress.LevelCount];
+        CanvasGroup[] groups = new CanvasGroup[GameProgress.LevelCount];
+        for (int i = 0; i < GameProgress.LevelCount; i++)
+        {
+            buttons[i] = CreateFullWidthLevelButton(root.transform, "Level " + (i + 1), out groups[i]);
+        }
+
+        SerializedObject so = new SerializedObject(controller);
+        SerializedProperty buttonProperty = so.FindProperty("levelButtons");
+        SerializedProperty groupProperty = so.FindProperty("levelButtonGroups");
+        buttonProperty.arraySize = GameProgress.LevelCount;
+        groupProperty.arraySize = GameProgress.LevelCount;
+        for (int i = 0; i < GameProgress.LevelCount; i++)
+        {
+            buttonProperty.GetArrayElementAtIndex(i).objectReferenceValue = buttons[i];
+            groupProperty.GetArrayElementAtIndex(i).objectReferenceValue = groups[i];
+        }
+
+        so.ApplyModifiedPropertiesWithoutUndo();
+    }
+
+    static Button CreateFullWidthLevelButton(Transform parent, string label, out CanvasGroup buttonGroup)
+    {
+        GameObject row = new GameObject("Row_" + label, typeof(RectTransform), typeof(LayoutElement));
+        row.transform.SetParent(parent, false);
+        LayoutElement rowLayout = row.GetComponent<LayoutElement>();
+        rowLayout.minHeight = SettingsRowHeightToggle;
+        rowLayout.preferredHeight = SettingsRowHeightToggle;
+        rowLayout.flexibleWidth = 1f;
+
+        GameObject buttonRoot = new GameObject("ButtonRoot", typeof(RectTransform), typeof(CanvasGroup));
+        buttonRoot.transform.SetParent(row.transform, false);
+        StretchFull(buttonRoot.GetComponent<RectTransform>());
+        buttonGroup = buttonRoot.GetComponent<CanvasGroup>();
+
+        LayoutElement buttonLayout = buttonRoot.AddComponent<LayoutElement>();
+        buttonLayout.flexibleWidth = 1f;
+        buttonLayout.minHeight = SettingsRowHeightToggle - 16f;
+        buttonLayout.preferredHeight = SettingsRowHeightToggle - 16f;
+
+        GameObject buttonGo = new GameObject("LevelButton", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
+        buttonGo.transform.SetParent(buttonRoot.transform, false);
+        StretchFull(buttonGo.GetComponent<RectTransform>());
+
+        Image image = buttonGo.GetComponent<Image>();
+        image.color = MenuUiColors.GoldPrimary;
+        image.sprite = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/UISprite.psd");
+        image.type = Image.Type.Sliced;
+
+        Button button = buttonGo.GetComponent<Button>();
+        buttonGo.AddComponent<MenuButtonSfx>();
+        ColorBlock colors = button.colors;
+        colors.highlightedColor = MenuUiColors.GoldHighlight;
+        colors.pressedColor = MenuUiColors.GoldPressed;
+        button.colors = colors;
+
+        GameObject labelGo = CreateTextBlock(buttonGo.transform, "Label", label, SettingsControlFontSize);
+        StretchFull(labelGo.GetComponent<RectTransform>());
+        return button;
     }
 
     static void CreateStub(Transform parent, string title, string body)
@@ -687,6 +761,7 @@ public static class MenuScenesBuilder
     {
         string[] scenePaths =
         {
+            "Assets/UI/Menu/Scenes/LevelSelectMenu.unity",
             "Assets/UI/Menu/Scenes/SettingsMenu.unity",
             "Assets/UI/Menu/Scenes/AboutMenu.unity",
             "Assets/UI/Menu/Scenes/AchievementsMenu.unity",

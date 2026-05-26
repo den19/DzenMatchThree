@@ -47,6 +47,11 @@ public class GameManager : MonoBehaviour
                     new LevelConfiguration.LevelData { rows = 8, columns = 6, scoreThreshold = level3ScoreThreshold, sceneName = "Level3", enableHints = false }
                 };
             }
+
+            if (GetComponent<StatsSyncRunner>() == null)
+            {
+                gameObject.AddComponent<StatsSyncRunner>();
+            }
         }
         else
         {
@@ -71,6 +76,7 @@ public class GameManager : MonoBehaviour
     public void SetScore(int score)
     {
         currentScore = score;
+        GameProgress.RecordScore(score);
         CheckLevelProgression();
     }
 
@@ -86,6 +92,8 @@ public class GameManager : MonoBehaviour
         {
             // Предотвращаем многократный повторный вызов при продолжающихся матчах
             if (GameObject.Find("CompletionOverlay") != null) return;
+
+            StatsSyncCoordinator.RecordLevelCompleted(currentLevelIndex, currentScore);
 
             bool isLastLevel = (currentLevelIndex >= levelConfiguration.levels.Length - 1);
             if (isLastLevel)
@@ -110,8 +118,15 @@ public class GameManager : MonoBehaviour
     {
         if (levelConfiguration != null && levelIndex >= 0 && levelIndex < levelConfiguration.levels.Length)
         {
+            if (!GameProgress.IsLevelUnlocked(levelIndex))
+            {
+                Debug.LogWarning("GameManager.LoadLevel: level is locked: " + levelIndex);
+                return;
+            }
+
             currentLevelIndex = levelIndex;
             currentScore = 0;
+            GameProgress.RecordGameStarted(levelIndex);
             SceneManager.LoadScene(levelConfiguration.levels[levelIndex].sceneName);
         }
     }

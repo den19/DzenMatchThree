@@ -7,6 +7,7 @@ using UnityEngine.SceneManagement;
 public static class MenuNavigation
 {
     public const string MainMenu = "MainMenu";
+    public const string LevelSelect = "LevelSelectMenu";
     public const string Settings = "SettingsMenu";
     public const string About = "AboutMenu";
     public const string Achievements = "AchievementsMenu";
@@ -32,6 +33,8 @@ public static class MenuNavigation
 
     public static void GoToMainMenu() => GoTo(MainMenu);
 
+    public static void GoToLevelSelect() => GoTo(LevelSelect);
+
     public static void GoToSettings() => GoTo(Settings);
 
     public static void GoToAbout() => GoTo(About);
@@ -40,15 +43,38 @@ public static class MenuNavigation
 
     public static void GoToStatistics() => GoTo(Statistics);
 
-    public static void StartGame()
+    public static void RequestPlay()
     {
-        if (GameManager.Instance == null)
+        if (!GameProfile.HasDisplayName)
         {
-            Debug.LogError("MenuNavigation.StartGame: GameManager.Instance is null.");
+            MenuPlayerNamePrompt prompt = Object.FindFirstObjectByType<MenuPlayerNamePrompt>();
+            if (prompt != null)
+            {
+                prompt.Show(GoToLevelSelect);
+                return;
+            }
+
+            Debug.LogWarning("MenuNavigation.RequestPlay: name prompt missing, opening level select.");
+        }
+
+        GoToLevelSelect();
+    }
+
+    public static void StartLevel(int levelIndex)
+    {
+        if (!GameProgress.IsLevelUnlocked(levelIndex))
+        {
+            Debug.LogWarning("MenuNavigation.StartLevel: level is locked: " + levelIndex);
             return;
         }
 
-        MenuTransition.FadeOutThen(() => GameManager.Instance.LoadLevel(0));
+        if (GameManager.Instance == null)
+        {
+            Debug.LogError("MenuNavigation.StartLevel: GameManager.Instance is null.");
+            return;
+        }
+
+        MenuTransition.FadeOutThen(() => GameManager.Instance.LoadLevel(levelIndex));
     }
 
     public static void Quit()

@@ -13,16 +13,21 @@ public class MainMenuController : MonoBehaviour
     public Button achievementsButton;
     public Button statisticsButton;
 
+    [Header("First Play")]
+    public MenuPlayerNamePrompt playerNamePrompt;
+
     void Start()
     {
         AutoBindIfNeeded();
 
-        Bind(playButton, MenuNavigation.StartGame);
+        Bind(playButton, MenuNavigation.RequestPlay);
         Bind(settingsButton, MenuNavigation.GoToSettings);
         Bind(quitButton, MenuNavigation.Quit);
         Bind(aboutButton, MenuNavigation.GoToAbout);
         Bind(achievementsButton, MenuNavigation.GoToAchievements);
         Bind(statisticsButton, MenuNavigation.GoToStatistics);
+
+        StatsSyncCoordinator.TrySync();
     }
 
     void AutoBindIfNeeded()
@@ -33,6 +38,19 @@ public class MainMenuController : MonoBehaviour
         aboutButton ??= FindButton("BtnAbout");
         achievementsButton ??= FindButton("BtnAchievements");
         statisticsButton ??= FindButton("BtnStatistics");
+        playerNamePrompt ??= FindFirstObjectByType<MenuPlayerNamePrompt>();
+        if (playerNamePrompt == null)
+        {
+            Canvas canvas = FindFirstObjectByType<Canvas>();
+            if (canvas != null)
+            {
+                playerNamePrompt = canvas.gameObject.GetComponent<MenuPlayerNamePrompt>();
+                if (playerNamePrompt == null)
+                {
+                    playerNamePrompt = canvas.gameObject.AddComponent<MenuPlayerNamePrompt>();
+                }
+            }
+        }
     }
 
     static Button FindButton(string objectName)
