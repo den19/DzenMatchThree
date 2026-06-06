@@ -11,7 +11,7 @@ public static class GameProgress
     const string HighestUnlockedKey = "StatsHighestUnlocked";
     const string LastPlayedLevelKey = "StatsLastPlayedLevel";
 
-    public const int LevelCount = 3;
+    public const int LevelCount = 4;
 
     public static int GamesPlayed
     {

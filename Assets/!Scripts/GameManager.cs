@@ -18,6 +18,9 @@ public class GameManager : MonoBehaviour
     [Tooltip("Количество очков для прохождения Уровня 3")]
     public int level3ScoreThreshold = 4400;
 
+    [Tooltip("Количество очков для прохождения Уровня 4")]
+    public int level4ScoreThreshold = 5500;
+
     [Header("Настройки вибрации")]
     [Tooltip("Продолжительность вибрации при прохождении уровня (в секундах)")]
     public float vibrationDuration = 10f;
@@ -44,7 +47,8 @@ public class GameManager : MonoBehaviour
                 {
                     new LevelConfiguration.LevelData { rows = 6, columns = 6, scoreThreshold = level1ScoreThreshold, sceneName = "Level1", enableHints = false },
                     new LevelConfiguration.LevelData { rows = 7, columns = 6, scoreThreshold = level2ScoreThreshold, sceneName = "Level2", enableHints = true },
-                    new LevelConfiguration.LevelData { rows = 8, columns = 6, scoreThreshold = level3ScoreThreshold, sceneName = "Level3", enableHints = false }
+                    new LevelConfiguration.LevelData { rows = 8, columns = 6, scoreThreshold = level3ScoreThreshold, sceneName = "Level3", enableHints = false },
+                    new LevelConfiguration.LevelData { rows = 9, columns = 6, scoreThreshold = level4ScoreThreshold, sceneName = "Level4", enableHints = false }
                 };
             }
 
@@ -98,7 +102,7 @@ public class GameManager : MonoBehaviour
             bool isLastLevel = (currentLevelIndex >= levelConfiguration.levels.Length - 1);
             if (isLastLevel)
             {
-                ShowCompletionPopup("Вы прошли игру! Победили своей усидчивостью алгоритмы усидчивого разработчика игры! Вы - молодец\\умница!", true);
+                ShowCompletionPopup("Вы прошли игру! Победили своей усидчивостью алгоритмы неусидчивого разработчика игры! Вы - молодец\\умница!", true);
             }
             else
             {

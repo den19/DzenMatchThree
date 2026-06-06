@@ -1,3 +1,4 @@
+using System.Text;
 using TMPro;
 using UnityEngine;
 
@@ -33,15 +34,21 @@ public class MenuStatisticsController : MonoBehaviour
         }
 
         string playerName = GameProfile.HasDisplayName ? GameProfile.DisplayName : "—";
-        bodyLabel.text =
-            "Playing as: " + playerName + "\n\n" +
-            "Games played: " + GameProgress.GamesPlayed + "\n" +
-            "Best score: " + GameProgress.BestScore + "\n" +
-            "Levels cleared: " + GameProgress.ClearedLevelCount + " / " + GameProgress.LevelCount + "\n\n" +
-            "Level 1: " + FormatLevelStatus(0) + "\n" +
-            "Level 2: " + FormatLevelStatus(1) + "\n" +
-            "Level 3: " + FormatLevelStatus(2) + "\n\n" +
-            "Sync: " + StatsSyncCoordinator.StatusLabel;
+        var text = new StringBuilder();
+        text.Append("Playing as: ").Append(playerName).Append("\n\n");
+        text.Append("Games played: ").Append(GameProgress.GamesPlayed).Append("\n");
+        text.Append("Best score: ").Append(GameProgress.BestScore).Append("\n");
+        text.Append("Levels cleared: ").Append(GameProgress.ClearedLevelCount)
+            .Append(" / ").Append(GameProgress.LevelCount).Append("\n\n");
+
+        for (int i = 0; i < GameProgress.LevelCount; i++)
+        {
+            text.Append("Level ").Append(i + 1).Append(": ")
+                .Append(FormatLevelStatus(i)).Append("\n");
+        }
+
+        text.Append("\nSync: ").Append(StatsSyncCoordinator.StatusLabel);
+        bodyLabel.text = text.ToString();
 
         MenuUiFonts.ApplyToText(bodyLabel);
     }
