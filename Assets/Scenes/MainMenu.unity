@@ -402,6 +402,7 @@ MonoBehaviour:
   level2ScoreThreshold: 750
   level3ScoreThreshold: 1000
   level4ScoreThreshold: 1250
+  level5ScoreThreshold: 1500
   vibrationDuration: 1
   defaultUiFont: {fileID: 0}
 --- !u!4 &843600533
@@ -962,6 +963,14 @@ PrefabInstance:
       propertyPath: m_SizeDelta.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8100000000000000011, guid: aabbccdd112233445566778899aabbcc, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8100000000000000011, guid: aabbccdd112233445566778899aabbcc, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8100000000000000016, guid: aabbccdd112233445566778899aabbcc, type: 3}
       propertyPath: label
       value: PLAY
@@ -1034,6 +1043,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8100000000000000011, guid: aabbccdd112233445566778899aabbcc, type: 3}
       propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8100000000000000011, guid: aabbccdd112233445566778899aabbcc, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8100000000000000011, guid: aabbccdd112233445566778899aabbcc, type: 3}
+      propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8100000000000000016, guid: aabbccdd112233445566778899aabbcc, type: 3}
@@ -1110,6 +1127,14 @@ PrefabInstance:
       propertyPath: m_SizeDelta.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8100000000000000011, guid: aabbccdd112233445566778899aabbcc, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8100000000000000011, guid: aabbccdd112233445566778899aabbcc, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8100000000000000016, guid: aabbccdd112233445566778899aabbcc, type: 3}
       propertyPath: label
       value: QUIT
@@ -1182,6 +1207,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8100000000000000011, guid: aabbccdd112233445566778899aabbcc, type: 3}
       propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8100000000000000011, guid: aabbccdd112233445566778899aabbcc, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8100000000000000011, guid: aabbccdd112233445566778899aabbcc, type: 3}
+      propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8100000000000000016, guid: aabbccdd112233445566778899aabbcc, type: 3}
@@ -1258,6 +1291,14 @@ PrefabInstance:
       propertyPath: m_SizeDelta.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8100000000000000011, guid: aabbccdd112233445566778899aabbcc, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8100000000000000011, guid: aabbccdd112233445566778899aabbcc, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8100000000000000016, guid: aabbccdd112233445566778899aabbcc, type: 3}
       propertyPath: label
       value: ACHIEVEMENTS
@@ -1330,6 +1371,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8100000000000000011, guid: aabbccdd112233445566778899aabbcc, type: 3}
       propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8100000000000000011, guid: aabbccdd112233445566778899aabbcc, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8100000000000000011, guid: aabbccdd112233445566778899aabbcc, type: 3}
+      propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8100000000000000016, guid: aabbccdd112233445566778899aabbcc, type: 3}

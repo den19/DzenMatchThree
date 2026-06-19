@@ -6,8 +6,8 @@ public class MenuLevelSelectController : MonoBehaviour
 {
     static readonly Color LockedColor = new Color(0.45f, 0.45f, 0.45f, 0.55f);
 
-    [SerializeField] Button[] levelButtons = new Button[4];
-    [SerializeField] CanvasGroup[] levelButtonGroups = new CanvasGroup[4];
+    [SerializeField] Button[] levelButtons = new Button[5];
+    [SerializeField] CanvasGroup[] levelButtonGroups = new CanvasGroup[5];
 
     void Start()
     {
