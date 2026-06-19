@@ -523,7 +523,7 @@ public class ShapesManager : MonoBehaviour
         // Динамическое центрирование игрового поля по ширине и высоте экрана.
         // Центрируем по горизонтали в X = 0, по вертикали в Y = -0.5 (оставляя место сверху под HUD)
         float startX = 0f - ((Constants.Columns - 1) * CandySize.x) / 2f;
-        float startY = -0.5f - ((Constants.Rows - 1) * CandySize.y) / 2f;
+        float startY = -0.8f - ((Constants.Rows - 1) * CandySize.y) / 2f;
         BottomRight = new Vector2(startX, startY);
     }
 
