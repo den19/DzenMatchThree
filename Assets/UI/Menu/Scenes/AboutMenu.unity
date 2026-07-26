@@ -1,4 +1,4 @@
-%YAML 1.1
+﻿%YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
 --- !u!29 &1
 OcclusionCullingSettings:
@@ -302,7 +302,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f8e7d6c5b4a39281706f5e4d3c2b1a08, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuSceneTitle
-  title: ABOUT
+  title: О игре
   titleText: {fileID: 966878761}
 --- !u!114 &1186224351
 MonoBehaviour:
@@ -585,16 +585,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f8e7d6c5b4a39281706f5e4d3c2b1a09, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuStubPageController
-  bodyText: 'Dzen Match Three
-
-
-    A calm, meditative match-3 experience.
-
-    Version:
-    1.0.8
-
-
-    More details coming soon.'
+  bodyText: "\u041A\u043E\u043D\u0444\u0435\u0442\u043D\u0430\u044F \u043C\u0443\u0434\u0440\u043E\u0441\u0442\u044C\n\n\u0421\u043F\u043E\u043A\u043E\u0439\u043D\u0430\u044F \u0438\u0433\u0440\u0430 \u00AB\u0442\u0440\u0438 \u0432 \u0440\u044F\u0434\u00BB.\n\u0412\u0435\u0440\u0441\u0438\u044F: 1.0.10"
   bodyLabel: {fileID: 1542063138}
 --- !u!114 &1542063138
 MonoBehaviour:
@@ -616,16 +607,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Dzen Match Three
-
-
-    A calm, meditative match-3 experience.
-
-    Version:
-    1.0.8
-
-
-    More details coming soon.'
+  m_text: "\u041A\u043E\u043D\u0444\u0435\u0442\u043D\u0430\u044F \u043C\u0443\u0434\u0440\u043E\u0441\u0442\u044C\n\n\u0421\u043F\u043E\u043A\u043E\u0439\u043D\u0430\u044F \u0438\u0433\u0440\u0430 \u00AB\u0442\u0440\u0438 \u0432 \u0440\u044F\u0434\u00BB.\n\u0412\u0435\u0440\u0441\u0438\u044F: 1.0.10"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}

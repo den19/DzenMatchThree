@@ -1,11 +1,9 @@
 using TMPro;
 using UnityEngine;
 
-/// <summary>
-/// Applies TMP LiberationSans — bundled with TextMesh Pro, works on Android and in Editor.
-/// </summary>
 public static class MenuUiFonts
 {
+    const string RubikCyrillicResourcesPath = "Menu/Rubik-Medium-Cyrillic SDF";
     const string LiberationSansResourcesPath = "Fonts & Materials/LiberationSans SDF";
 
     static TMP_FontAsset cachedFont;
@@ -16,7 +14,12 @@ public static class MenuUiFonts
         {
             if (cachedFont == null)
             {
-                cachedFont = Resources.Load<TMP_FontAsset>(LiberationSansResourcesPath);
+                cachedFont = Resources.Load<TMP_FontAsset>(RubikCyrillicResourcesPath);
+                if (cachedFont == null)
+                {
+                    cachedFont = Resources.Load<TMP_FontAsset>(LiberationSansResourcesPath);
+                }
+
                 if (cachedFont == null)
                 {
                     cachedFont = TMP_Settings.defaultFontAsset;

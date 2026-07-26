@@ -45,18 +45,7 @@ public static class MenuNavigation
 
     public static void RequestPlay()
     {
-        if (!GameProfile.HasDisplayName)
-        {
-            MenuPlayerNamePrompt prompt = Object.FindFirstObjectByType<MenuPlayerNamePrompt>();
-            if (prompt != null)
-            {
-                prompt.Show(GoToLevelSelect);
-                return;
-            }
-
-            Debug.LogWarning("MenuNavigation.RequestPlay: name prompt missing, opening level select.");
-        }
-
+        // Display name is optional — never block first Play.
         GoToLevelSelect();
     }
 

@@ -8,14 +8,7 @@ public class MenuStatisticsController : MonoBehaviour
 
     void OnEnable()
     {
-        StatsSyncCoordinator.SyncStateChanged += Refresh;
-        StatsSyncCoordinator.TrySync();
         Refresh();
-    }
-
-    void OnDisable()
-    {
-        StatsSyncCoordinator.SyncStateChanged -= Refresh;
     }
 
     void Awake()
@@ -35,26 +28,25 @@ public class MenuStatisticsController : MonoBehaviour
 
         string playerName = GameProfile.HasDisplayName ? GameProfile.DisplayName : "—";
         var text = new StringBuilder();
-        text.Append("Playing as: ").Append(playerName).Append("\n\n");
-        text.Append("Games played: ").Append(GameProgress.GamesPlayed).Append("\n");
-        text.Append("Best score: ").Append(GameProgress.BestScore).Append("\n");
-        text.Append("Levels cleared: ").Append(GameProgress.ClearedLevelCount)
+        text.Append("Игрок: ").Append(playerName).Append("\n\n");
+        text.Append("Партий сыграно: ").Append(GameProgress.GamesPlayed).Append("\n");
+        text.Append("Лучший счёт: ").Append(GameProgress.BestScore).Append("\n");
+        text.Append("Матчей: ").Append(GameProgress.TotalMatches).Append("\n");
+        text.Append("Уровней пройдено: ").Append(GameProgress.ClearedLevelCount)
             .Append(" / ").Append(GameProgress.LevelCount).Append("\n\n");
 
         for (int i = 0; i < GameProgress.LevelCount; i++)
         {
-            text.Append("Level ").Append(i + 1).Append(": ")
+            text.Append("Уровень ").Append(i + 1).Append(": ")
                 .Append(FormatLevelStatus(i)).Append("\n");
         }
 
-        text.Append("\nSync: ").Append(StatsSyncCoordinator.StatusLabel);
         bodyLabel.text = text.ToString();
-
         MenuUiFonts.ApplyToText(bodyLabel);
     }
 
     static string FormatLevelStatus(int levelIndex)
     {
-        return GameProgress.IsLevelCleared(levelIndex) ? "Cleared" : "Not cleared";
+        return GameProgress.IsLevelCleared(levelIndex) ? MenuRu.Cleared : MenuRu.NotCleared;
     }
 }

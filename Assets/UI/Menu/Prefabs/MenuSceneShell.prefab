@@ -629,7 +629,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: BACK
+  m_text: "\u041D\u0430\u0437\u0430\u0434"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: de8503282bd518444812291d4b52d268, type: 2}
   m_sharedMaterial: {fileID: -8052228017266512296, guid: de8503282bd518444812291d4b52d268, type: 2}

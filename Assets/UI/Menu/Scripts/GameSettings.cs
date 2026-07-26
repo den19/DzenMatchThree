@@ -11,26 +11,17 @@ public static class GameSettings
     const string LegacyVibrationKey = "VibrationEnabled";
     const string DifficultyKey = "Difficulty";
 
+    public const float MaxVibrationDurationSeconds = 2f;
+
     public const int VibrationModeOff = 0;
     public const int VibrationModeOn = 1;
-    public const int VibrationModeCount = 9;
+    public const int VibrationModeCount = 4;
 
     public const int DifficultyEasy = 0;
     public const int DifficultyMedium = 1;
     public const int DifficultyHard = 2;
 
-    public static readonly string[] VibrationModeLabels =
-    {
-        "Off",
-        "On",
-        "1 second",
-        "2 seconds",
-        "5 seconds",
-        "10 seconds",
-        "20 seconds",
-        "40 seconds",
-        "80 seconds"
-    };
+    public static readonly string[] VibrationModeLabels = MenuRu.VibrationModeLabels;
 
     public static bool SoundEnabled
     {
@@ -89,7 +80,16 @@ public static class GameSettings
     {
         if (PlayerPrefs.HasKey(VibrationModeKey))
         {
-            return Mathf.Clamp(PlayerPrefs.GetInt(VibrationModeKey, VibrationModeOn), VibrationModeOff, VibrationModeCount - 1);
+            int stored = PlayerPrefs.GetInt(VibrationModeKey, VibrationModeOn);
+            // Collapse legacy long-duration modes (5–80s) into the 2s cap option.
+            if (stored >= VibrationModeCount)
+            {
+                stored = VibrationModeCount - 1;
+                PlayerPrefs.SetInt(VibrationModeKey, stored);
+                PlayerPrefs.Save();
+            }
+
+            return Mathf.Clamp(stored, VibrationModeOff, VibrationModeCount - 1);
         }
 
         if (PlayerPrefs.HasKey(LegacyVibrationKey))
@@ -106,38 +106,36 @@ public static class GameSettings
 
     public static float GetVibrationDurationSeconds()
     {
+        float duration;
         switch (VibrationMode)
         {
             case VibrationModeOff:
-                return 0f;
+                duration = 0f;
+                break;
             case VibrationModeOn:
-                return 0.5f;
+                duration = 0.5f;
+                break;
             case 2:
-                return 1f;
+                duration = 1f;
+                break;
             case 3:
-                return 2f;
-            case 4:
-                return 5f;
-            case 5:
-                return 10f;
-            case 6:
-                return 20f;
-            case 7:
-                return 40f;
-            case 8:
-                return 80f;
+                duration = 2f;
+                break;
             default:
-                return 0.5f;
+                duration = 0.5f;
+                break;
         }
+
+        return Mathf.Min(duration, MaxVibrationDurationSeconds);
     }
 
     public static string GetDifficultyLabel(int difficulty)
     {
         switch (difficulty)
         {
-            case DifficultyEasy: return "Easy";
-            case DifficultyHard: return "Hard";
-            default: return "Medium";
+            case DifficultyEasy: return MenuRu.Easy;
+            case DifficultyHard: return MenuRu.Hard;
+            default: return MenuRu.Medium;
         }
     }
 

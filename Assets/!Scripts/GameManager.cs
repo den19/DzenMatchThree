@@ -10,23 +10,23 @@ public class GameManager : MonoBehaviour
 
     [Header("Настройки лимитов очков (Баланс)")]
     [Tooltip("Количество очков для прохождения Уровня 1")]
-    public int level1ScoreThreshold = 1400;
+    public int level1ScoreThreshold = 500;
 
     [Tooltip("Количество очков для прохождения Уровня 2")]
-    public int level2ScoreThreshold = 3000;
+    public int level2ScoreThreshold = 900;
 
     [Tooltip("Количество очков для прохождения Уровня 3")]
-    public int level3ScoreThreshold = 4400;
+    public int level3ScoreThreshold = 1400;
 
     [Tooltip("Количество очков для прохождения Уровня 4")]
-    public int level4ScoreThreshold = 5500;
+    public int level4ScoreThreshold = 2000;
 
     [Tooltip("Количество очков для прохождения Уровня 5")]
-    public int level5ScoreThreshold = 1500;
+    public int level5ScoreThreshold = 2800;
 
     [Header("Настройки вибрации")]
-    [Tooltip("Продолжительность вибрации при прохождении уровня (в секундах)")]
-    public float vibrationDuration = 10f;
+    [Tooltip("Продолжительность вибрации при прохождении уровня (в секундах), clamp ≤ 2с")]
+    public float vibrationDuration = 1f;
 
     [Header("Настройки UI")]
     [Tooltip("Шрифт для динамически создаваемых окон победы. Если не задан, выберется встроенный шрифт.")]
@@ -48,7 +48,7 @@ public class GameManager : MonoBehaviour
                 levelConfiguration = ScriptableObject.CreateInstance<LevelConfiguration>();
                 levelConfiguration.levels = new LevelConfiguration.LevelData[]
                 {
-                    new LevelConfiguration.LevelData { rows = 6, columns = 6, scoreThreshold = level1ScoreThreshold, sceneName = "Level1", enableHints = false },
+                    new LevelConfiguration.LevelData { rows = 6, columns = 6, scoreThreshold = level1ScoreThreshold, sceneName = "Level1", enableHints = true },
                     new LevelConfiguration.LevelData { rows = 7, columns = 6, scoreThreshold = level2ScoreThreshold, sceneName = "Level2", enableHints = true },
                     new LevelConfiguration.LevelData { rows = 8, columns = 6, scoreThreshold = level3ScoreThreshold, sceneName = "Level3", enableHints = false },
                     new LevelConfiguration.LevelData { rows = 9, columns = 6, scoreThreshold = level4ScoreThreshold, sceneName = "Level4", enableHints = false },
@@ -342,7 +342,7 @@ public class GameManager : MonoBehaviour
 
     private void TriggerVibration()
     {
-        float duration = GameSettings.GetVibrationDurationSeconds();
+        float duration = Mathf.Min(GameSettings.GetVibrationDurationSeconds(), GameSettings.MaxVibrationDurationSeconds);
         if (duration <= 0f)
         {
             return;

@@ -1,4 +1,4 @@
-%YAML 1.1
+﻿%YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
 --- !u!29 &1
 OcclusionCullingSettings:
@@ -399,10 +399,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   levelConfiguration: {fileID: 0}
   level1ScoreThreshold: 500
-  level2ScoreThreshold: 750
-  level3ScoreThreshold: 1000
-  level4ScoreThreshold: 1250
-  level5ScoreThreshold: 1500
+  level2ScoreThreshold: 900
+  level3ScoreThreshold: 1400
+  level4ScoreThreshold: 2000
+  level5ScoreThreshold: 2800
   vibrationDuration: 1
   defaultUiFont: {fileID: 0}
 --- !u!4 &843600533
@@ -929,7 +929,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1490284861022190158, guid: aabbccdd112233445566778899aabbcc, type: 3}
       propertyPath: m_text
-      value: PLAY
+      value: Играть
       objectReference: {fileID: 0}
     - target: {fileID: 1490284861022190158, guid: aabbccdd112233445566778899aabbcc, type: 3}
       propertyPath: m_TextStyleHashCode
@@ -973,11 +973,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8100000000000000016, guid: aabbccdd112233445566778899aabbcc, type: 3}
       propertyPath: label
-      value: PLAY
+      value: Играть
       objectReference: {fileID: 0}
     - target: {fileID: 8100000000000000023, guid: aabbccdd112233445566778899aabbcc, type: 3}
       propertyPath: m_text
-      value: PLAY
+      value: Играть
       objectReference: {fileID: 0}
     - target: {fileID: 8100000000000000023, guid: aabbccdd112233445566778899aabbcc, type: 3}
       propertyPath: m_fontSize
@@ -1011,7 +1011,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1490284861022190158, guid: aabbccdd112233445566778899aabbcc, type: 3}
       propertyPath: m_text
-      value: SETTINGS
+      value: Настройки
       objectReference: {fileID: 0}
     - target: {fileID: 1490284861022190158, guid: aabbccdd112233445566778899aabbcc, type: 3}
       propertyPath: m_TextStyleHashCode
@@ -1055,11 +1055,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8100000000000000016, guid: aabbccdd112233445566778899aabbcc, type: 3}
       propertyPath: label
-      value: SETTINGS
+      value: Настройки
       objectReference: {fileID: 0}
     - target: {fileID: 8100000000000000023, guid: aabbccdd112233445566778899aabbcc, type: 3}
       propertyPath: m_text
-      value: SETTINGS
+      value: Настройки
       objectReference: {fileID: 0}
     - target: {fileID: 8100000000000000023, guid: aabbccdd112233445566778899aabbcc, type: 3}
       propertyPath: m_fontSize
@@ -1093,7 +1093,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1490284861022190158, guid: aabbccdd112233445566778899aabbcc, type: 3}
       propertyPath: m_text
-      value: QUIT
+      value: Выход
       objectReference: {fileID: 0}
     - target: {fileID: 1490284861022190158, guid: aabbccdd112233445566778899aabbcc, type: 3}
       propertyPath: m_TextStyleHashCode
@@ -1137,11 +1137,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8100000000000000016, guid: aabbccdd112233445566778899aabbcc, type: 3}
       propertyPath: label
-      value: QUIT
+      value: Выход
       objectReference: {fileID: 0}
     - target: {fileID: 8100000000000000023, guid: aabbccdd112233445566778899aabbcc, type: 3}
       propertyPath: m_text
-      value: QUIT
+      value: Выход
       objectReference: {fileID: 0}
     - target: {fileID: 8100000000000000023, guid: aabbccdd112233445566778899aabbcc, type: 3}
       propertyPath: m_fontSize
@@ -1175,7 +1175,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1490284861022190158, guid: aabbccdd112233445566778899aabbcc, type: 3}
       propertyPath: m_text
-      value: ABOUT
+      value: О игре
       objectReference: {fileID: 0}
     - target: {fileID: 1490284861022190158, guid: aabbccdd112233445566778899aabbcc, type: 3}
       propertyPath: m_TextStyleHashCode
@@ -1219,11 +1219,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8100000000000000016, guid: aabbccdd112233445566778899aabbcc, type: 3}
       propertyPath: label
-      value: ABOUT
+      value: О игре
       objectReference: {fileID: 0}
     - target: {fileID: 8100000000000000023, guid: aabbccdd112233445566778899aabbcc, type: 3}
       propertyPath: m_text
-      value: ABOUT
+      value: О игре
       objectReference: {fileID: 0}
     - target: {fileID: 8100000000000000023, guid: aabbccdd112233445566778899aabbcc, type: 3}
       propertyPath: m_fontSize
@@ -1257,7 +1257,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1490284861022190158, guid: aabbccdd112233445566778899aabbcc, type: 3}
       propertyPath: m_text
-      value: ACHIEVEMENTS
+      value: Достижения
       objectReference: {fileID: 0}
     - target: {fileID: 1490284861022190158, guid: aabbccdd112233445566778899aabbcc, type: 3}
       propertyPath: m_TextStyleHashCode
@@ -1301,11 +1301,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8100000000000000016, guid: aabbccdd112233445566778899aabbcc, type: 3}
       propertyPath: label
-      value: ACHIEVEMENTS
+      value: Достижения
       objectReference: {fileID: 0}
     - target: {fileID: 8100000000000000023, guid: aabbccdd112233445566778899aabbcc, type: 3}
       propertyPath: m_text
-      value: ACHIEVEMENTS
+      value: Достижения
       objectReference: {fileID: 0}
     - target: {fileID: 8100000000000000023, guid: aabbccdd112233445566778899aabbcc, type: 3}
       propertyPath: m_fontSize
@@ -1339,7 +1339,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1490284861022190158, guid: aabbccdd112233445566778899aabbcc, type: 3}
       propertyPath: m_text
-      value: STATISTICS
+      value: Статистика
       objectReference: {fileID: 0}
     - target: {fileID: 1490284861022190158, guid: aabbccdd112233445566778899aabbcc, type: 3}
       propertyPath: m_TextStyleHashCode
@@ -1383,11 +1383,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8100000000000000016, guid: aabbccdd112233445566778899aabbcc, type: 3}
       propertyPath: label
-      value: STATISTICS
+      value: Статистика
       objectReference: {fileID: 0}
     - target: {fileID: 8100000000000000023, guid: aabbccdd112233445566778899aabbcc, type: 3}
       propertyPath: m_text
-      value: STATISTICS
+      value: Статистика
       objectReference: {fileID: 0}
     - target: {fileID: 8100000000000000023, guid: aabbccdd112233445566778899aabbcc, type: 3}
       propertyPath: m_fontSize

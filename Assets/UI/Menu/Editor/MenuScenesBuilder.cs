@@ -34,11 +34,11 @@ public static class MenuScenesBuilder
 
         try
         {
-            BuildScene("LevelSelectMenu", "SELECT LEVEL", BuildLevelSelectContent);
-            BuildScene("SettingsMenu", "SETTINGS", BuildSettingsContent);
-            BuildScene("AboutMenu", "ABOUT", BuildAboutContent);
-            BuildScene("AchievementsMenu", "ACHIEVEMENTS", BuildAchievementsContent);
-            BuildScene("StatisticsMenu", "STATISTICS", BuildStatisticsContent);
+            BuildScene("LevelSelectMenu", MenuRu.SelectLevel, BuildLevelSelectContent);
+            BuildScene("SettingsMenu", MenuRu.Settings, BuildSettingsContent);
+            BuildScene("AboutMenu", MenuRu.About, BuildAboutContent);
+            BuildScene("AchievementsMenu", MenuRu.Achievements, BuildAchievementsContent);
+            BuildScene("StatisticsMenu", MenuRu.Statistics, BuildStatisticsContent);
             AddScenesToBuildSettings();
             AssetDatabase.SaveAssets();
             Debug.Log("MenuScenesBuilder: menu sub-scenes created.");
@@ -60,7 +60,7 @@ public static class MenuScenesBuilder
 
         try
         {
-            BuildScene("SettingsMenu", "SETTINGS", BuildSettingsContent);
+            BuildScene("SettingsMenu", MenuRu.Settings, BuildSettingsContent);
             AddScenesToBuildSettings();
             AssetDatabase.SaveAssets();
             Debug.Log("MenuScenesBuilder: SettingsMenu rebuilt.");
@@ -159,10 +159,10 @@ public static class MenuScenesBuilder
         GameObject root = CreateVerticalGroup(parent, "SettingsContent", 24f);
         MenuSettingsController controller = root.AddComponent<MenuSettingsController>();
 
-        var soundRow = CreateToggleRow(root.transform, "In-Game Sound", "On", "Off");
-        SliderRowRefs volumeRow = CreateSliderRow(root.transform, "Volume");
-        TMP_Dropdown vibrationDropdown = CreateDropdownRow(root.transform, "Vibration");
-        var difficultyRow = CreateChoiceRow(root.transform, "Difficulty", "Easy", "Medium", "Hard");
+        var soundRow = CreateToggleRow(root.transform, MenuRu.Sound, MenuRu.On, MenuRu.Off);
+        SliderRowRefs volumeRow = CreateSliderRow(root.transform, MenuRu.Volume);
+        TMP_Dropdown vibrationDropdown = CreateDropdownRow(root.transform, MenuRu.Vibration);
+        var difficultyRow = CreateChoiceRow(root.transform, MenuRu.Difficulty, MenuRu.Easy, MenuRu.Medium, MenuRu.Hard);
 
         SerializedObject so = new SerializedObject(controller);
         BindToggle(so, soundRow, "sound");
@@ -176,18 +176,13 @@ public static class MenuScenesBuilder
 
     static void BuildAboutContent(Transform parent)
     {
-        CreateStub(parent, "About",
-            "Dzen Match Three\n\nA calm, meditative match-3 experience.\nVersion: " + Application.version +
-            "\n\nMore details coming soon.");
+        CreateStub(parent, "About", MenuRu.BuildAboutText(Application.version));
     }
 
     static void BuildAchievementsContent(Transform parent)
     {
         CreateStub(parent, "Achievements",
-            "Your achievements will appear here soon.\n\n" +
-            "• First match — coming soon\n" +
-            "• Level 1 cleared — coming soon\n" +
-            "• Level 3 cleared — coming soon");
+            "Ваши достижения обновятся во время игры.");
     }
 
     static void BuildStatisticsContent(Transform parent)
@@ -215,7 +210,7 @@ public static class MenuScenesBuilder
         CanvasGroup[] groups = new CanvasGroup[GameProgress.LevelCount];
         for (int i = 0; i < GameProgress.LevelCount; i++)
         {
-            buttons[i] = CreateFullWidthLevelButton(root.transform, "Level " + (i + 1), out groups[i]);
+            buttons[i] = CreateFullWidthLevelButton(root.transform, "Уровень " + (i + 1), out groups[i]);
         }
 
         SerializedObject so = new SerializedObject(controller);

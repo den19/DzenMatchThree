@@ -49,13 +49,13 @@ public static class GameProfile
         string trimmed = NormalizeName(value);
         if (trimmed.Length < MinNameLength)
         {
-            error = $"Name must be at least {MinNameLength} characters.";
+            error = $"Имя должно быть не короче {MinNameLength} символов.";
             return false;
         }
 
         if (trimmed.Length > MaxNameLength)
         {
-            error = $"Name must be at most {MaxNameLength} characters.";
+            error = $"Имя должно быть не длиннее {MaxNameLength} символов.";
             return false;
         }
 

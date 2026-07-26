@@ -72,9 +72,9 @@ public class MainMenuLayout : MonoBehaviour
         {
             buttonGrid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
             buttonGrid.constraintCount = 3;
-            buttonGrid.cellSize = new Vector2(320f, 110f);
-            buttonGrid.spacing = new Vector2(12f, 16f);
-            buttonGrid.padding = new RectOffset(24, 24, 32, 32);
+            buttonGrid.cellSize = new Vector2(300f, 100f);
+            buttonGrid.spacing = new Vector2(10f, 12f);
+            buttonGrid.padding = new RectOffset(20, 20, 20, 24);
             buttonGrid.childAlignment = TextAnchor.MiddleCenter;
         }
     }

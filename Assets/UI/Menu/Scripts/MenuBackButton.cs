@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -15,6 +16,12 @@ public class MenuBackButton : MonoBehaviour
         if (backButton != null)
         {
             backButton.onClick.AddListener(MenuNavigation.GoToMainMenu);
+            TMP_Text label = backButton.GetComponentInChildren<TMP_Text>();
+            if (label != null)
+            {
+                label.text = MenuRu.Back;
+                MenuUiFonts.ApplyToText(label);
+            }
         }
     }
 }

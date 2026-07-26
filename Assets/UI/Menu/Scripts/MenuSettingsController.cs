@@ -43,10 +43,77 @@ public class MenuSettingsController : MonoBehaviour
         {
             vibrationDropdown.onValueChanged.AddListener(SetVibrationMode);
             StyleVibrationDropdown();
+            PopulateVibrationOptions();
         }
 
+        LocalizeStaticLabels();
         StyleVolumeControls();
         RefreshUi();
+    }
+
+    void LocalizeStaticLabels()
+    {
+        SetChildLabelText("In-Game Sound", MenuRu.Sound);
+        SetChildLabelText("Volume", MenuRu.Volume);
+        SetChildLabelText("Vibration", MenuRu.Vibration);
+        SetChildLabelText("Difficulty", MenuRu.Difficulty);
+        SetOptionLabel(soundOnButton, MenuRu.On);
+        SetOptionLabel(soundOffButton, MenuRu.Off);
+        SetOptionLabel(easyButton, MenuRu.Easy);
+        SetOptionLabel(mediumButton, MenuRu.Medium);
+        SetOptionLabel(hardButton, MenuRu.Hard);
+    }
+
+    static void SetChildLabelText(string rowName, string russian)
+    {
+        GameObject row = GameObject.Find(rowName);
+        if (row == null)
+        {
+            return;
+        }
+
+        Transform label = row.transform.Find("Label");
+        if (label == null)
+        {
+            TMP_Text[] texts = row.GetComponentsInChildren<TMP_Text>(true);
+            if (texts.Length > 0)
+            {
+                texts[0].text = russian;
+                MenuUiFonts.ApplyToText(texts[0]);
+            }
+
+            return;
+        }
+
+        TMP_Text tmp = label.GetComponent<TMP_Text>();
+        if (tmp != null)
+        {
+            tmp.text = russian;
+            MenuUiFonts.ApplyToText(tmp);
+        }
+    }
+
+    static void SetOptionLabel(Button button, string russian)
+    {
+        if (button == null)
+        {
+            return;
+        }
+
+        TMP_Text tmp = button.GetComponentInChildren<TMP_Text>();
+        if (tmp != null)
+        {
+            tmp.text = russian;
+            MenuUiFonts.ApplyToText(tmp);
+        }
+    }
+
+    void PopulateVibrationOptions()
+    {
+        vibrationDropdown.ClearOptions();
+        vibrationDropdown.AddOptions(new System.Collections.Generic.List<string>(GameSettings.VibrationModeLabels));
+        vibrationDropdown.SetValueWithoutNotify(GameSettings.VibrationMode);
+        vibrationDropdown.RefreshShownValue();
     }
 
     void StyleVibrationDropdown()

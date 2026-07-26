@@ -7,6 +7,7 @@ public static class GameProgress
 {
     const string GamesPlayedKey = "StatsGamesPlayed";
     const string BestScoreKey = "StatsBestScore";
+    const string TotalMatchesKey = "StatsTotalMatches";
     const string LevelsClearedMaskKey = "StatsLevelsClearedMask";
     const string HighestUnlockedKey = "StatsHighestUnlocked";
     const string LastPlayedLevelKey = "StatsLastPlayedLevel";
@@ -29,6 +30,16 @@ public static class GameProgress
         private set
         {
             PlayerPrefs.SetInt(BestScoreKey, Mathf.Max(0, value));
+            PlayerPrefs.Save();
+        }
+    }
+
+    public static int TotalMatches
+    {
+        get => PlayerPrefs.GetInt(TotalMatchesKey, 0);
+        private set
+        {
+            PlayerPrefs.SetInt(TotalMatchesKey, Mathf.Max(0, value));
             PlayerPrefs.Save();
         }
     }
@@ -98,6 +109,11 @@ public static class GameProgress
         {
             BestScore = score;
         }
+    }
+
+    public static void RecordMatch()
+    {
+        TotalMatches = TotalMatches + 1;
     }
 
     public static void RecordLevelCompleted(int levelIndex, int score)

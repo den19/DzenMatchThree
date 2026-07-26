@@ -48,6 +48,11 @@ public class ShapesManager : MonoBehaviour
 
         InitializeLevelFromGameManager();
 
+        if (GetComponent<FirstRunTutorialOverlay>() == null)
+        {
+            gameObject.AddComponent<FirstRunTutorialOverlay>();
+        }
+
         InitializeCandyAndSpawnPositions();
 
         StartCheckForPotentialMatches();
@@ -362,6 +367,7 @@ public class ShapesManager : MonoBehaviour
         {
             //increase score
             IncreaseScore((totalMatches.Count() - 2) * Constants.Match3Score);
+            GameProgress.RecordMatch();
 
             if (timesRun >= 2)
                 IncreaseScore(Constants.SubsequentMatchScore);

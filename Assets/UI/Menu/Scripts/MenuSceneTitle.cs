@@ -15,7 +15,7 @@ public class MenuSceneTitle : MonoBehaviour
 
         if (titleText != null)
         {
-            titleText.text = title;
+            titleText.text = MenuRu.TranslateTitle(title);
         }
 
         MenuUiFonts.ApplyToText(titleText);

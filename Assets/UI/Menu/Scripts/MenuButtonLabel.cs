@@ -47,7 +47,7 @@ public class MenuButtonLabel : MonoBehaviour
     {
         if (labelText != null)
         {
-            labelText.text = label;
+            labelText.text = MenuRu.TranslateButtonLabel(label);
         }
     }
 }
