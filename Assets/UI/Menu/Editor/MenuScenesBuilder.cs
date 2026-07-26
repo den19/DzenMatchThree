@@ -203,28 +203,9 @@ public static class MenuScenesBuilder
 
     static void BuildLevelSelectContent(Transform parent)
     {
-        GameObject root = CreateVerticalGroup(parent, "LevelSelectContent", 20f);
-        MenuLevelSelectController controller = root.AddComponent<MenuLevelSelectController>();
-
-        Button[] buttons = new Button[GameProgress.LevelCount];
-        CanvasGroup[] groups = new CanvasGroup[GameProgress.LevelCount];
-        for (int i = 0; i < GameProgress.LevelCount; i++)
-        {
-            buttons[i] = CreateFullWidthLevelButton(root.transform, "Уровень " + (i + 1), out groups[i]);
-        }
-
-        SerializedObject so = new SerializedObject(controller);
-        SerializedProperty buttonProperty = so.FindProperty("levelButtons");
-        SerializedProperty groupProperty = so.FindProperty("levelButtonGroups");
-        buttonProperty.arraySize = GameProgress.LevelCount;
-        groupProperty.arraySize = GameProgress.LevelCount;
-        for (int i = 0; i < GameProgress.LevelCount; i++)
-        {
-            buttonProperty.GetArrayElementAtIndex(i).objectReferenceValue = buttons[i];
-            groupProperty.GetArrayElementAtIndex(i).objectReferenceValue = groups[i];
-        }
-
-        so.ApplyModifiedPropertiesWithoutUndo();
+        // Rows are built at runtime by MenuLevelSelectController (previews + LevelCount).
+        GameObject root = CreateVerticalGroup(parent, "LevelSelectContent", 14f);
+        root.AddComponent<MenuLevelSelectController>();
     }
 
     static Button CreateFullWidthLevelButton(Transform parent, string label, out CanvasGroup buttonGroup)

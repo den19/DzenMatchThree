@@ -24,6 +24,21 @@ public class GameManager : MonoBehaviour
     [Tooltip("Количество очков для прохождения Уровня 5")]
     public int level5ScoreThreshold = 2800;
 
+    [Tooltip("Количество очков для прохождения Уровня 6")]
+    public int level6ScoreThreshold = 3600;
+
+    [Tooltip("Количество очков для прохождения Уровня 7")]
+    public int level7ScoreThreshold = 4500;
+
+    [Tooltip("Количество очков для прохождения Уровня 8")]
+    public int level8ScoreThreshold = 5500;
+
+    [Tooltip("Количество очков для прохождения Уровня 9")]
+    public int level9ScoreThreshold = 6500;
+
+    [Tooltip("Количество очков для прохождения Уровня 10")]
+    public int level10ScoreThreshold = 8000;
+
     [Header("Настройки вибрации")]
     [Tooltip("Продолжительность вибрации при прохождении уровня (в секундах), clamp ≤ 2с")]
     public float vibrationDuration = 1f;
@@ -52,7 +67,12 @@ public class GameManager : MonoBehaviour
                     new LevelConfiguration.LevelData { rows = 7, columns = 6, scoreThreshold = level2ScoreThreshold, sceneName = "Level2", enableHints = true },
                     new LevelConfiguration.LevelData { rows = 8, columns = 6, scoreThreshold = level3ScoreThreshold, sceneName = "Level3", enableHints = false },
                     new LevelConfiguration.LevelData { rows = 9, columns = 6, scoreThreshold = level4ScoreThreshold, sceneName = "Level4", enableHints = false },
-                    new LevelConfiguration.LevelData { rows = 8, columns = 7, scoreThreshold = level5ScoreThreshold, sceneName = "Level5", enableHints = false }
+                    new LevelConfiguration.LevelData { rows = 8, columns = 7, scoreThreshold = level5ScoreThreshold, sceneName = "Level5", enableHints = false },
+                    new LevelConfiguration.LevelData { rows = 8, columns = 7, scoreThreshold = level6ScoreThreshold, sceneName = "Level6", enableHints = false },
+                    new LevelConfiguration.LevelData { rows = 9, columns = 7, scoreThreshold = level7ScoreThreshold, sceneName = "Level7", enableHints = false },
+                    new LevelConfiguration.LevelData { rows = 9, columns = 8, scoreThreshold = level8ScoreThreshold, sceneName = "Level8", enableHints = false },
+                    new LevelConfiguration.LevelData { rows = 10, columns = 8, scoreThreshold = level9ScoreThreshold, sceneName = "Level9", enableHints = false },
+                    new LevelConfiguration.LevelData { rows = 10, columns = 8, scoreThreshold = level10ScoreThreshold, sceneName = "Level10", enableHints = false }
                 };
             }
 

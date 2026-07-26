@@ -63,9 +63,9 @@ public class MenuStubPageController : MonoBehaviour
         text.AppendLine();
         AppendAchievement(text, "Первый матч", GameProgress.TotalMatches >= 1);
         AppendAchievement(text, "Пройден уровень 1", GameProgress.IsLevelCleared(0));
-        AppendAchievement(text, "Пройден уровень 3", GameProgress.IsLevelCleared(2));
         AppendAchievement(text, "Пройден уровень 5", GameProgress.IsLevelCleared(4));
-        AppendAchievement(text, "Лучший счёт 3000+", GameProgress.BestScore >= 3000);
+        AppendAchievement(text, "Пройден уровень 10", GameProgress.IsLevelCleared(9));
+        AppendAchievement(text, "Лучший счёт 5000+", GameProgress.BestScore >= 5000);
         return text.ToString().TrimEnd();
     }
 
